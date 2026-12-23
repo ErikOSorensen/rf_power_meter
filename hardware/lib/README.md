@@ -17,6 +17,7 @@ standard KiCad libraries, or that we want pinned to a specific part.
 | `RJ45_RJHSE-5380` | `RJ45_Amphenol_RJHSE5380` | `RJ45_Amphenol_RJHSE5380.step` | Amphenol RJHSE-5380, RJ45 8P8C jack, shielded, through hole, no magnetics, no LEDs. Main-unit ports. |
 | `RJ45_WE-615108150221R` | `RJ45_Wuerth_615108150221R_MidMount` | `RJ45_Wuerth_615108150221R_MidMount.step` | Würth WR-MJ 615108150221R, RJ45 8P8C, mid-mount in a board-edge cutout, shielded, tab down, THR, no magnetics, no LEDs. Sensor heads. Footprint drawn from the datasheet (not vendor-supplied); verify against a sample before ordering boards. |
 | (schematic uses `lb3th:W5500-EVB-PICO`) | `W5500-EVB-Pico_Socketed` | `W5500-EVB-Pico_Socketed.step` | WIZnet W5500-EVB-Pico on two 1x20 2.54 mm pin sockets. Main-unit controller. |
+| (schematic uses `Connector:Conn_01x02_Pin`) | `JST_VH_B2P-VH_1x02_P3.96mm_Vertical` | `JST_VH_B2P-VH_1x02_P3.96mm_Vertical.step` | JST B2P-VH, 2-pin VH header, 3.96 mm pitch, vertical, through hole. Main-unit power input. |
 
 **SMA footprint note:** the board edge belongs at x = +2.54 mm in the
 footprint's frame (the F.Fab line where the slotted body ends and the
@@ -53,6 +54,15 @@ wall. The courtyard covers the sockets only: the Pico's underside is
 sit underneath. The SWD pins (41-43 in the symbol) are a header on top of
 the module and have no pads. WIZnet's model has a 0.41 mm thick PCB, so
 real heights above the board may differ by about a millimetre.
+
+**JST VH model note:** KiCad ships the `Connector_JST` footprint for the
+B2P-VH but no 3D model for it, so the footprint is copied here unchanged
+apart from the model. The STEP (SolidWorks export, 2023) has its origin
+midway between the two pins at the seating plane with its y axis pointing
+up from the board, so the footprint places it with rotation (-90, 0, 0)
+and offset (1.98, 0, 0). Checked with `kicad-cli pcb export step`: both
+pins land on the pad centres and the body matches the F.Fab outline, with
+the locking wall on the side away from the footprint's +y edge.
 
 **Mid-mount RJ45 note:** the shield pads sit flush against the board
 cutout, exactly as the Würth drawing specifies, so KiCad's default
